@@ -39,6 +39,10 @@ models:
         tests:
           - unique
           - not_null
+          - dbt_utils.sequential_values:
+              arguments:
+                interval: 1
+                datepart: day
       - name: year
         description: Calendar year.
       - name: month
@@ -121,6 +125,10 @@ models:
           - not_null
       - name: clean_quantity
         description: Sanitized transaction volume excluding extreme POS outliers (> 1,500 units).
+        tests:
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: "> 0 and clean_quantity <= 1500"
 
   - name: agg_monthly_network_volume
     description: Monthly pre-aggregated consumption volume, active customers, and loyalty points across the physical service station network.
